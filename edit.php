@@ -13,8 +13,9 @@
     <?php
         include 'koneksi.php';
         $id = $_GET['id'];
-        $data = mysqli_query($koneksi,"select * from mahasiswa where id='$id'");
-        while($d = mysqli_fetch_array($data)){
+        $stmt = $pdo->prepare("SELECT * FROM mahasiswa WHERE id = :id");
+        $stmt->execute([':id' => $id]);
+        while ($d = $stmt->fetch(PDO::FETCH_ASSOC)) {
     ?>
 
     <form method="post" action="update.php">
@@ -22,31 +23,30 @@
         <tr>
             <td>Nama</td>
             <td>
-                <input type="hidden" name="id" value="<?php echo $d ['id']; ?>">
-                <input type="text" name="nama" value="<?php echo $d ['nama']; ?>">
+                <input type="hidden" name="id" value="<?php echo $d['id']; ?>">
+                <input type="text" name="nama" value="<?php echo htmlspecialchars($d['nama']); ?>">
             </td>
         </tr>
         <tr>
             <td>NIM</td>
             <td>
-                <input type="number" name="nim" value="<?php echo $d ['nim']; ?>">
+                <input type="number" name="nim" value="<?php echo htmlspecialchars($d['nim']); ?>">
             </td>
         </tr>
         <tr>
             <td>Alamat</td>
             <td>
-                <input type="text" name="alamat" value="<?php echo $d ['alamat']; ?>">
+                <input type="text" name="alamat" value="<?php echo htmlspecialchars($d['alamat']); ?>">
             </td>
         </tr>
         <tr>
             <td></td>
             <td>
-                <input type="submit" value="SIMPAN"></td>
+                <input type="submit" value="SIMPAN">
             </td>
         </tr>
+    </table>
     </form>
-    <?php
-        }
-    ?>
+    <?php } ?>
 </body>
 </html>
